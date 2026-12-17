@@ -9,3 +9,6 @@ _site/
 vendor/
 
 tmp/
+
+# Python bytecode from the scripts under .claude/
+__pycache__/

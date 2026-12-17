@@ -20,6 +20,7 @@ POST_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})-(.+)\.(md|markdown)$")
 REQUIRED = ("layout", "title", "date", "categories", "tags")
 PAGE_NAMES = ("index.markdown", "about.markdown", "blog.html", "privacy.html")
 BASE_URL = "https://aidealist.pl/"
+ABOUT_PAGES = ("about/index.html", "en/about/index.html")
 DATE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?\s*([+-]\d{2}:?\d{2}|Z)?)?")
 
 
@@ -221,6 +222,12 @@ def check_source(root: Path) -> list[Finding]:
     untranslated = [d.path.name for d in pl_posts if not (d.fm and d.fm.get("ref") in en_refs)]
     if untranslated:
         out.append(Finding("WARN", "_posts", f"{len(untranslated)} Polish posts without translation: {', '.join(untranslated)}"))
+    try:
+        import gen_markdown  # lazy: gen_markdown imports this module
+        for problem in gen_markdown.check(root):
+            out.append(Finding("ERROR", "md", f"{problem}; run python3 .claude/skills/verify-site/scripts/gen_markdown.py"))
+    except (KeyError, ValueError, AttributeError) as e:
+        out.append(Finding("ERROR", "md", f"cannot compute Markdown copies ({e!r}); fix the source front matter"))
     return out
 
 
@@ -233,6 +240,7 @@ class PageParser(HTMLParser):
         self.has_html = False
         self.canonical: str | None = None
         self.alternates: list[tuple[str, str]] = []
+        self.md_links: list[str] = []  # <link rel="alternate" type="text/markdown">
         self.description: str | None = None
         self.title: str | None = None
         self.og_type: str | None = None
@@ -257,6 +265,8 @@ class PageParser(HTMLParser):
                 self.canonical = a.get("href", "")
             elif rel == "alternate" and "hreflang" in a:
                 self.alternates.append((a["hreflang"], a.get("href", "")))
+            elif rel == "alternate" and a.get("type", "").lower() == "text/markdown":
+                self.md_links.append(a.get("href", ""))
         elif tag == "meta":
             if a.get("name", "").lower() == "description":
                 self.description = a.get("content", "")
@@ -332,6 +342,7 @@ def check_built(site: Path) -> list[Finding]:
     files = sorted(site.rglob("*.html"))
     pages: dict[Path, PageParser] = {f: parse_page(f) for f in files}
     titles: dict[tuple[str, str], list[str]] = defaultdict(list)
+    post_pages: list[str] = []
     for f in files:
         p, rel = pages[f], str(f.relative_to(site))
         in_en = rel.startswith("en/")
@@ -365,6 +376,9 @@ def check_built(site: Path) -> list[Finding]:
         is_post = p.og_type == "article" or any("BlogPosting" in b for b in p.ld)
         if in_en and is_post and not p.alternates:
             out.append(Finding("WARN", rel, "English post page has no hreflang alternates"))
+        if is_post:
+            post_pages.append(rel)
+        check_md_link(site, rel, p, is_post or rel in ABOUT_PAGES, out)
     for (lang, title), rels in titles.items():
         if len(rels) > 1 and rels[0] != "404.html":
             out.append(Finding("WARN", rels[0], f"duplicate {lang} <title> '{title[:60]}' also on: {', '.join(rels[1:])}"))
@@ -383,7 +397,59 @@ def check_built(site: Path) -> list[Finding]:
                 out.append(Finding("ERROR", name, f"entry link {href} is in the wrong language feed"))
         if not want_en and re.search(r'href="https?://[^"/]+/en/', text):
             out.append(Finding("ERROR", name, "feed.xml contains a link under /en/"))
+    check_markdown_copies(site, out)
+    check_llms_robots(site, post_pages, out)
     return out
+
+
+def check_md_link(site: Path, rel: str, p: PageParser, wants: bool, out: list[Finding]) -> None:
+    if not wants:
+        if p.md_links:
+            out.append(Finding("ERROR", rel, "has a text/markdown alternate link but is neither a post nor an About page"))
+        return
+    if len(p.md_links) != 1:
+        out.append(Finding("ERROR", rel, f"expected exactly one text/markdown alternate link, found {len(p.md_links)}"))
+        return
+    target = href_to_file(site, p.md_links[0])
+    if target is None or not target.is_file():
+        out.append(Finding("ERROR", rel, f"text/markdown alternate target missing: {p.md_links[0]}"))
+
+
+def check_markdown_copies(site: Path, out: list[Finding]) -> None:
+    for f in sorted(site.rglob("*.md")):
+        rel = str(f.relative_to(site))
+        sibling = f.with_name("index.html") if f.name == "index.md" else f.with_suffix(".html")
+        if not sibling.is_file():
+            out.append(Finding("ERROR", rel, f"Markdown copy has no HTML sibling {sibling.relative_to(site)}"))
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if not text.strip():
+            out.append(Finding("ERROR", rel, "Markdown copy is empty"))
+        if "{%" in text or "{{" in text:
+            out.append(Finding("ERROR", rel, "Markdown copy contains unrendered Liquid ({% or {{)"))
+        if re.search(r"^(layout|permalink):", text, re.M):
+            out.append(Finding("ERROR", rel, "Markdown copy still has Jekyll front matter (layout:/permalink:)"))
+
+
+def check_llms_robots(site: Path, post_pages: list[str], out: list[Finding]) -> None:
+    llms = site / "llms.txt"
+    if not llms.is_file():
+        out.append(Finding("ERROR", "llms.txt", "missing in built site"))
+    else:
+        text = llms.read_text(encoding="utf-8", errors="replace")
+        if not text.startswith("# "):
+            out.append(Finding("ERROR", "llms.txt", "first line must start with '# '"))
+        links = re.findall(r"^- \[[^\]]*\]\(([^)\s]+)\)", text, re.M)
+        if len(links) < len(post_pages):
+            out.append(Finding("ERROR", "llms.txt", f"{len(links)} links for {len(post_pages)} post pages"))
+        for href in links:
+            target = href_to_file(site, href)
+            if target is None or not target.is_file():
+                out.append(Finding("ERROR", "llms.txt", f"link target missing: {href}"))
+    robots = site / "robots.txt"
+    if not robots.is_file():
+        out.append(Finding("ERROR", "robots.txt", "missing in built site"))
+    elif not re.search(r"^Sitemap:", robots.read_text(encoding="utf-8", errors="replace"), re.M):
+        out.append(Finding("ERROR", "robots.txt", "no Sitemap: line"))
 
 
 # ----------------------------------------------------------------- main

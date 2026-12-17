@@ -61,6 +61,6 @@ Everything in the post must be traceable to the author's notes.
 
 ## 5. Check and hand over
 
-1. Run `python3 .claude/skills/verify-site/scripts/check_site.py` and fix every `ERROR` and `WARN` it reports for the new file. A warning that the post has no translation is expected at this point.
+1. Run `python3 .claude/skills/verify-site/scripts/gen_markdown.py` to generate the Markdown copy of the post in `md/pl/` (never edit those files by hand). Then run `python3 .claude/skills/verify-site/scripts/check_site.py` and fix every `ERROR` and `WARN` it reports for the new file. A warning that the post has no translation is expected at this point.
 2. Report, in this order: the file path; the facts from the notes that were left out for confidentiality; open questions for the author.
 3. Offer the English version. It is produced with the `translate-to-english` skill by the `post-translator` agent, once the author has approved the Polish text.

@@ -75,7 +75,7 @@ description: "A voice agent phones truck drivers for position and ETA, giving a 
 
 ## 4. Check before handing back
 
-1. Run `python3 .claude/skills/verify-site/scripts/check_site.py`. It must report no `ERROR` for the files you touched.
+1. Run `python3 .claude/skills/verify-site/scripts/gen_markdown.py` to generate the Markdown copy in `md/en/` (never edit those files by hand); in a parallel batch, the dispatcher runs it once at the end. Then run `python3 .claude/skills/verify-site/scripts/check_site.py`. It must report no `ERROR` for the files you touched.
 2. Read the English text once without the Polish next to it and fix every sentence that reads like a translation.
 3. Go through the Polish post number by number and name by name, and confirm each one appears in the English post with the same value.
 

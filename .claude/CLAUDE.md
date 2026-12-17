@@ -38,6 +38,9 @@ Use the `verify-site` skill before reporting that any change to the site works.
 | `_includes/lang-redirect.html` | Browser-language default: home-page redirect and the language bar (inline script) |
 | `_includes/atom_feed.xml`, `feed.xml`, `en/feed.xml` | One Atom feed per language |
 | `assets/js/site.js` | Analytics consent dialog; loads Google Analytics only after consent |
+| `md/` | Generated Markdown copies of posts and About pages for AI agents, served at `.md` URLs. Never edit by hand. |
+| `llms.txt` | Index of those copies for AI agents (llmstxt.org), rendered by Liquid |
+| `robots.txt` | Crawler rules: search and AI assistants allowed, AI training crawlers disallowed |
 
 The site is plain HTML with CSS inlined into `<head>` from `_includes/style.scss`. It is no longer AMP; do not reintroduce AMP markup.
 
@@ -56,6 +59,7 @@ The site is plain HTML with CSS inlined into `<head>` from `_includes/style.scss
 - Posts are short case studies in first-person prose, usually 150 to 500 words. Writing a new one: use the `new-post` skill.
 - Clients are never named. They are described generically ("globalny koncern FMCG"), and people on the client side are never mentioned. This holds in both languages and outranks everything else in a post.
 - A published post's filename is its URL. Never rename one, even to fix a legacy slug.
+- After adding or changing a post or an About page, in either language, run `python3 .claude/skills/verify-site/scripts/gen_markdown.py`. The site check fails while the copies are out of date.
 
 ## Who does what
 

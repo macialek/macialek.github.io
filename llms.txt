@@ -1,0 +1,26 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign pl_posts = site.posts | where: "lang", "pl" -%}
+{%- assign en_posts = site.posts | where: "lang", "en" -%}
+{%- assign about_pages = site.pages | where: "ref", "about" -%}
+# AIdealist
+
+> Portfolio and blog of Maciej Michałek, an engineer and manager of data science and AI teams: short first-person case studies of data science, machine learning and generative AI projects.
+
+Every article is written in Polish and translated into English. The links below point to Markdown copies of the pages. The HTML version of each page is at the same URL with `.html` instead of `.md` (for the About pages, without `index.md`).
+
+## About
+
+{% for p in about_pages %}{% if p.lang == "en" %}- [About the author]({{ p.url | append: "index.md" | absolute_url }})
+{% endif %}{% endfor %}{% for p in about_pages %}{% if p.lang == "pl" %}- [O mnie]({{ p.url | append: "index.md" | absolute_url }}) (Polish)
+{% endif %}{% endfor %}
+## Case studies in English
+
+{% for post in en_posts %}- [{{ post.title }}]({{ post.url | replace: ".html", ".md" | absolute_url }}): {{ post.excerpt | strip_html | strip_newlines | strip | truncatewords: 30 }}
+{% endfor %}
+## Case studies in Polish (original)
+
+{% for post in pl_posts %}- [{{ post.title }}]({{ post.url | replace: ".html", ".md" | absolute_url }}): {{ post.excerpt | strip_html | strip_newlines | strip | truncatewords: 30 }}
+{% endfor %}

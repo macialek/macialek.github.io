@@ -29,7 +29,7 @@ Builds the working tree, including uncommitted changes, into `/tmp/aidealist-sit
 python3 .claude/skills/verify-site/scripts/check_site.py --site /tmp/aidealist-site
 ```
 
-Checks post filenames and front matter, PL/EN pairing by `ref`, matching dates, untranslated leftovers in English files, and in the built pages: `lang`, title, canonical, hreflang reciprocity, JSON-LD validity, meta descriptions, sitemap and English feed, and that no AMP markup has come back.
+Checks post filenames and front matter, PL/EN pairing by `ref`, matching dates, untranslated leftovers in English files, and in the built pages: `lang`, title, canonical, hreflang reciprocity, JSON-LD validity, meta descriptions, sitemap and English feed, and that no AMP markup has come back. It also verifies the Markdown copies for AI agents (`md/`, regenerated with `python3 .claude/skills/verify-site/scripts/gen_markdown.py`; the check fails while they are out of date), the `text/markdown` alternate links, `llms.txt` and `robots.txt`.
 
 - Pass: `0 errors`. Every `ERROR` must be fixed.
 - The built site must not contain `Gemfile`, `Gemfile.lock`, `CNAME` or `script/`. If it does, the `exclude:` list in `_config.yml` lost an entry.

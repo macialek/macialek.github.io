@@ -11,9 +11,26 @@
       {{ styles | scssify }}
     </style>
   <link type="application/atom+xml" rel="alternate" href="{{ site.data.ui[page.lang].feed_url | absolute_url }}" title="{{ site.title }}" />
+  {%- comment -%} Markdown copy of this page for AI agents (see llms.txt). Emitted only when the copy exists in md/. {%- endcomment -%}
+  {%- assign md_url = "" -%}
+  {%- assign md_tail = page.url | slice: -5, 5 -%}
+  {%- if md_tail == ".html" -%}
+    {%- assign md_cut = page.url | size | minus: 5 -%}
+    {%- assign md_url = page.url | slice: 0, md_cut | append: ".md" -%}
+  {%- else -%}
+    {%- assign md_tail = page.url | slice: -1, 1 -%}
+    {%- if md_tail == "/" -%}{%- assign md_url = page.url | append: "index.md" -%}{%- endif -%}
+  {%- endif -%}
+  {%- if md_url != "" -%}
+    {%- assign md_page = site.pages | where: "url", md_url | first -%}
+    {%- if md_page %}
+  <link rel="alternate" type="text/markdown" href="{{ md_url | absolute_url }}">
+    {%- endif -%}
+  {%- endif %}
 	<link rel="icon" href="/assets/favicons/favicon.svg">
 	<link rel="mask-icon" href="/assets/favicons/favicon.svg" color="#4D4D4D">
 	<link rel="apple-touch-icon" href="/assets/favicons/apple-icon.png">
-	<link rel="manifest" href="/assets/favicons/manifest.json">
+	{%- comment -%} use-credentials: without it the browser fetches the manifest on a second connection with its own handshake. {%- endcomment -%}
+	<link rel="manifest" href="/assets/favicons/manifest.json" crossorigin="use-credentials">
 	<meta name="theme-color" content="#F2F2DA">
 </head>
