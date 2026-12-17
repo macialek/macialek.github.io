@@ -20,7 +20,7 @@
 .site-title {
   @include relative-font-size(1.625);
   font-weight: 300;
-  font-family: 'Unica';
+  font-family: 'Unica', $base-font-family;
   letter-spacing: -1px;
   margin-bottom: 0;
   float: left;

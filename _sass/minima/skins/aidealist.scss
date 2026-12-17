@@ -1,14 +1,26 @@
 @charset "utf-8";
 @font-face {
     font-family: 'Unica';
-    src: url(/assets/fonts/UnicaOne-Regular.ttf) format('truetype');
+    src: url(/assets/fonts/UnicaOne-Regular.woff2) format('woff2');
+    font-display: swap;
 }
 @font-face {
     font-family: 'PTSansNarrow';
-    src: url(/assets/fonts/PTSansNarrow-Regular.ttf) format('truetype');
+    src: url(/assets/fonts/PTSansNarrow-Regular.woff2) format('woff2');
+    font-display: swap;
+}
+// System font scaled to the width and line height of PT Sans Narrow, shown
+// while the web font loads so that the swap does not reflow the text.
+@font-face {
+    font-family: 'PTSansNarrow Fallback';
+    src: local('Arial'), local('Roboto'), local('Helvetica Neue'), local('Liberation Sans');
+    size-adjust: 77.9%;
+    ascent-override: 130.7%;
+    descent-override: 35.4%;
+    line-gap-override: 0%;
 }
 
-$base-font-family: 'PTSansNarrow', monospace;
+$base-font-family: 'PTSansNarrow', 'PTSansNarrow Fallback', sans-serif;
 
 $brand-color:           #4D4D4D !default;
 $brand-color-light:     lighten($brand-color, 40%) !default;
@@ -20,8 +32,8 @@ $text-color:            #4D4D4DFF !default;
 $background-color:      #F2F2DAFF !default;
 $code-background-color: lighten($background-color, 40%) !default;
 
-$link-base-color:       #4EB3F2FF !default;
-$link-visited-color:    #3D7DA6 !default;
+$link-base-color:       #0D6EAB !default;
+$link-visited-color:    #316586 !default;
 $link-hover-color:      lighten($brand-color, 15%) !default;
 
 $border-color-01:       $brand-color-light !default;
@@ -40,6 +52,12 @@ $table-border-color:    $border-color-01 !default;
   max-width: 700px;
   height: auto;
   background-color: $background-color;
+}
+
+// The link colour is close to the text colour, so links inside running text
+// are underlined to be distinguishable without relying on colour.
+.post-content a {
+  text-decoration: underline;
 }
 
 // Language suggestion bar (shown by the inline script via html[data-lang-suggest])
@@ -96,10 +114,16 @@ html[data-lang-suggest] .lang-bar {
 	right: 0;
 	bottom: 0;
 	z-index: 1000;
-	color: #AAAAAA; 
+	color: #CCCCCC;
 	background-color: #4D4D4DF9;
 	text-align: center;
 	line-height: normal;
+}
+
+// Links in the dialog take its light text colour; the underline marks them as links.
+#consentDialog a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 #post-consent-ui {

@@ -506,6 +506,19 @@ test('consent dialog focus: not stolen on auto show; moves in on 🍪; returns o
   } finally { await c.close(); }
 });
 
+// Google uses on-page text for snippets; the dialog is the first text in <body>
+// and Googlebot's renderer sees it open, so it must sit inside data-nosnippet.
+test('consent dialog is excluded from search snippets (data-nosnippet)', async browser => {
+  const c = await newContext(browser, { locale: 'pl-PL', userAgent: GOOGLEBOT_UA });
+  try {
+    const p = await c.newPage();
+    await p.goto(B + '/');
+    const shown = await poll(() => visible(p));
+    const excluded = await p.evaluate(() => !!document.querySelector('#consentDialog').closest('div[data-nosnippet], span[data-nosnippet], section[data-nosnippet]'));
+    return [excluded, `shownToGooglebot=${shown} insideNosnippet=${excluded}`];
+  } finally { await c.close(); }
+});
+
 // --- feeds and 404 ---
 test('one feed per language, both valid XML', async browser => {
   const get = async u => (await fetch(B + u)).text();

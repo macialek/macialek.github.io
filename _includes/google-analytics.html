@@ -1,6 +1,7 @@
 {%- assign ui = site.data.ui[page.lang] -%}
 <!-- Consent to use analytics -->
-<div id="myConsent" data-ga-id="{{ site.google_analytics }}">
+{%- comment -%} data-nosnippet keeps the dialog text out of Google's search snippets. {%- endcomment -%}
+<div id="myConsent" data-ga-id="{{ site.google_analytics }}" data-nosnippet>
   <div class="lightbox" id="consentDialog" role="dialog" aria-labelledby="consentTitle" aria-describedby="consentText" hidden>
     <div class="lightbox-content">
       <div class="dismiss-wrapper"><button type="button" id="dismiss" aria-label="{{ ui.consent_close }}">✗</button></div>
