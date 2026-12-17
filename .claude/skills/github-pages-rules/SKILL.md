@@ -52,10 +52,12 @@ Do not delete or edit `CNAME`. Do not change DNS, the Pages domain or HTTPS sett
 
 ```bash
 gh api repos/macialek/macialek.github.io/pages/builds/latest \
-  --jq '{status, error: .error.message, commit, created_at}'
+  --jq '{status, error: .error.message, created_at}'
+gh api 'repos/macialek/macialek.github.io/deployments?environment=github-pages&per_page=1' \
+  --jq '.[0] | {sha, created_at}'
 ```
 
-`status` moves from `queued` or `building` to `built` or `errored`, normally within a minute; the live site can lag up to 10 minutes. Check that `commit` is the commit you pushed. Build errors are also emailed to the owner.
+`status` moves from `queued` or `building` to `built` or `errored`, normally within a minute; the live site can lag up to 10 minutes. Check that the deployment's `sha` is the commit you pushed; the `commit` field of the builds API can still name the previous commit. Build errors are also emailed to the owner.
 
 A push is **not built** when it was made with a deploy key, by a workflow using `GITHUB_TOKEN`, or by an account without a verified email.
 

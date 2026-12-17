@@ -62,10 +62,12 @@ Then open `http://localhost:4000/` and `http://localhost:4000/en/`. In the addre
 
 ```bash
 gh api repos/macialek/macialek.github.io/pages/builds/latest \
-  --jq '{status, error: .error.message, commit, created_at}'
+  --jq '{status, error: .error.message, created_at}'
+gh api 'repos/macialek/macialek.github.io/deployments?environment=github-pages&per_page=1' \
+  --jq '.[0] | {sha, created_at}'
 ```
 
-Repeat until `status` is `built` or `errored`, and confirm `commit` is the pushed commit. Then fetch one changed page from `https://aidealist.pl` to confirm it is live; this can lag by up to 10 minutes. On `errored`, the message names the cause; see the `github-pages-rules` skill.
+Repeat the first call until `status` is `built` or `errored` and `created_at` is later than the push. Then confirm with the second call that `sha` is the pushed commit. The `commit` field of the builds API can still name the previous commit, so do not rely on it. Finally fetch one changed page from `https://aidealist.pl` to confirm it is live; this can lag by up to 10 minutes. On `errored`, the message names the cause; see the `github-pages-rules` skill.
 
 ## Report
 
