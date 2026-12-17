@@ -5,6 +5,7 @@ date:   2026-11-25 09:15:00 +0100
 categories: kariera
 tags: kariera cv mmm machine-learning marketing
 author: Maciej Michałek
+ref: mmm-bez-historii-danych
 ---
 Klient — globalna firma z branży usług kadrowych i rekrutacyjnych — buduje od podstaw platformę danych marketingowych na Google Cloud, łączącą dziesiątki źródeł z wielu rynków. Sponsor po stronie klienta postawił jasne wymaganie: uczenie maszynowe ma być obecne od pierwszego dnia, a konkretnie Marketing Mix Modelling. Jednocześnie firma praktycznie nie ma historii danych marketingowych — ich zbieranie dopiero zaczyna się wraz z platformą.
 

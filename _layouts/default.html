@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html amp lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.lang | default: site.lang }}">
 
+  {%- include translation.html -%}
   {%- include head.html -%}
 
   <body>
 
+    {%- include lang-bar.html -%}
     {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" aria-label="{{ site.data.ui[page.lang].content_label }}">
       <div class="wrapper">
         {{ content }}
       </div>

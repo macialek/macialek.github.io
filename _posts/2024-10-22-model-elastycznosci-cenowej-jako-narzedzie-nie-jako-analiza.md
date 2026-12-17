@@ -5,6 +5,7 @@ date:   2024-10-22 10:30:00 +0200
 categories: kariera
 tags: kariera cv machine-learning
 author: Maciej Michałek
+ref: model-elastycznosci-cenowej-jako-narzedzie-nie-jako-analiza
 ---
 Klient, globalny producent alkoholi premium, dysponował modelem elastyczności cenowej działającym jako zestaw notatników na Databricks. Model dawał liczby, ale nie dawał procesu: nie rozróżniał elastyczności promocyjnej od regularnej, nie uwzględniał sezonowości i nie skalował się na kolejne rynki.
 

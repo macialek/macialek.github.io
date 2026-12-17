@@ -1,10 +1,11 @@
 ---
 layout: post
-title:  "Konwersacyjne AI/BI, czyli NL2SQL, który wie czego nie wie"
+title:  "Konwersacyjne AI/BI, czyli NL2SQL, który wie, czego nie wie"
 date:   2026-06-10 09:00:00 +0200
 categories: kariera
 tags: kariera cv genai nl2sql
 author: Maciej Michałek
+ref: konwersacyjne-ai-bi-czyli-nl2sql-ktory-wie-czego-nie-wie
 ---
 Klient, globalny koncern z branży napojów, chciał umożliwić menedżerom w kilkudziesięciu rynkach zadawanie pytań o sprzedaż własnymi słowami i otrzymywanie wiarygodnej liczby — zamiast czekania dwóch dni na dostępność analityka.
 

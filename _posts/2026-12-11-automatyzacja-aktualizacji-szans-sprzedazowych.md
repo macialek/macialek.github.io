@@ -5,6 +5,7 @@ date:   2026-12-11 09:45:00 +0100
 categories: kariera
 tags: kariera cv genai copilot-studio automatyzacja
 author: Maciej Michałek
+ref: automatyzacja-aktualizacji-szans-sprzedazowych
 ---
 Projekt wewnętrzny dla zespołu doradczego. Informacje o postępie szans sprzedażowych rozchodziły się po czatach, notatkach ze spotkań i mailach, a system śledzący je w Jira był aktualizowany ręcznie, z opóźnieniem i nierówno. Każdy wiedział coś, nikt nie miał pełnego obrazu.
 

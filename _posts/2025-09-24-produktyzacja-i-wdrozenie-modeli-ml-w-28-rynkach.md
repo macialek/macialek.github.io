@@ -5,6 +5,7 @@ date:   2025-09-24 11:40:00 +0200
 categories: kariera
 tags: kariera cv mlops
 author: Maciej Michałek
+ref: produktyzacja-i-wdrozenie-modeli-ml-w-28-rynkach
 ---
 Klient, jeden z największych rozlewników napojów na świecie, przeprowadził udany PoC modeli optymalizujących kanał detaliczny i działania marketingowe. Następnie potrzebował partnera do produktyzacji i wdrożenia rozwiązania na 28 rynkach — przy bardzo napiętym harmonogramie i równoległej modernizacji architektury danych, co istotnie podnosiło złożoność dostarczania.
 
@@ -16,4 +17,4 @@ Rezultaty: czas wdrożenia pojedynczego rynku spadł z dwóch miesięcy do okoł
 
 Technologie: Azure, Databricks, Python, MLflow, Azure Data Factory.
 
-Przyspieszenie rzędu trzy do pięciu razy nie wzięło się z lepszych modeli. Wzięło się stąd, że personalizacja rynkowa dostała własne, wyraźnie odgraniczone miejsce w strukturze kodu.
+Niemal sześciokrotne przyspieszenie nie wzięło się z lepszych modeli. Wzięło się stąd, że personalizacja rynkowa dostała własne, wyraźnie odgraniczone miejsce w strukturze kodu.

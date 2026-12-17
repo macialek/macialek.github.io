@@ -5,6 +5,7 @@ date:   2026-03-18 09:30:00 +0100
 categories: kariera
 tags: kariera cv genai standardy
 author: Maciej Michałek
+ref: standardy-programowania-wspierane-przez-ai
 ---
 Asystenci kodu weszli do zespołów szybciej, niż powstały zasady ich używania. Efektem był rozjazd: różne konfiguracje lokalne, różni dostawcy modeli, różna jakość tego, co ostatecznie trafiało do repozytorium.
 

@@ -5,6 +5,7 @@ date:   2026-06-24 10:10:00 +0200
 categories: kariera
 tags: kariera cv genai voice-ai logistyka
 author: Maciej Michałek
+ref: voiceboty-zamiast-gps
 ---
 Klient — duży koncern spożywczy działający na Filipinach — realizuje transport wyłącznie przez zakontraktowanych przewoźników zewnętrznych o bardzo różnym poziomie dojrzałości cyfrowej. Znaczna część floty jest wynajmowana i nie ma zainstalowanych nadajników GPS, z których dałoby się korzystać. Skutek jest taki, że nie istnieje jedno źródło prawdy o postępie dostawy: statusy aktualizowane są ręcznie, terminy wyjazdu i przyjazdu są niedokładne, a opóźnienia rozpoznaje się dopiero po fakcie. Planiści spędzają istotną część dnia na dzwonieniu do przewoźników po informację o statusie — praca, która nie skaluje się w żadnym kierunku.
 

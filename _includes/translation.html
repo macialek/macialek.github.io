@@ -1,0 +1,10 @@
+{%- comment -%} Sets translation_url (empty when the page has no translation). {%- endcomment -%}
+{%- assign translation_url = "" -%}
+{%- if page.ref -%}
+  {%- assign ref_docs = site.pages | concat: site.posts | where: "ref", page.ref -%}
+  {%- for doc in ref_docs -%}
+    {%- if doc.lang != page.lang and translation_url == "" -%}
+      {%- assign translation_url = doc.url -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

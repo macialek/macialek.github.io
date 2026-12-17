@@ -5,6 +5,7 @@ date:   2026-11-10 10:00:00 +0100
 categories: kariera
 tags: kariera cv genai copilot-studio ecommerce
 author: Maciej Michałek
+ref: asystent-tresci-produktowych-w-copilot
 ---
 Projekt dla globalnego koncernu spożywczego, w obszarze jednej z jego marek. Zespół marketingowy przygotował standardy i wytyczne dotyczące treści na kartach produktów w sklepach internetowych — tytułów, opisów, list składników, zdjęć, modułów rozszerzonych. Pytanie brzmiało: jak sprawić, żeby te wytyczne były faktycznie stosowane przez rynki lokalne i agencje, a nie leżały w prezentacji.
 

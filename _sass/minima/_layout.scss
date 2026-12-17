@@ -7,9 +7,11 @@
   min-height: $spacing-unit * 1.865;
   line-height: $base-line-height * $base-font-size * 2.25;
 
-  // Positioning context for the mobile navigation icon
-  position: fixed;
-  top: 100;
+  // Stays pinned to the top while scrolling. Sticky (in flow, not fixed) so that
+  // the language bar above it pushes the header down instead of being covered.
+  // Also the positioning context for the mobile navigation icon.
+  position: sticky;
+  top: 0;
   width: 100%;
   z-index: 1000;
   background-color: $background-color;
@@ -206,9 +208,10 @@
  * Page content
  */
 .page-content {
-  padding: $spacing-unit 0;
+  // The header is in flow (sticky), so only a small gap is needed. The 8px top
+  // padding keeps the content at the same offset below the header as before.
+  padding: 8px 0 $spacing-unit;
   flex: 1 0 auto;
-  margin-top: 40px;
 }
 
 .page-heading {

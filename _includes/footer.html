@@ -1,3 +1,4 @@
+{%- assign ui = site.data.ui[page.lang] -%}
 <footer class="site-footer h-card">
 
   <div class="wrapper">
@@ -5,7 +6,7 @@
     <div class="footer-col-wrapper">
       <div class="footer-col">
         <p class="feed-subscribe">
-          <a href="{{ 'feed.xml' | relative_url }}">
+          <a href="{{ ui.feed_url | relative_url }}">
             <svg class="svg-icon orange">
               <use xlink:href="{{ 'assets/minima-social-icons.svg#rss' | relative_url }}"></use>
             </svg><span>RSS</span>
@@ -17,7 +18,7 @@
             <li class="p-name">{{ site.author.name | escape }}</li>
           {% endif -%}
           {% if site.author.vat -%}
-          <li class="p-name">NIP: {{ site.author.vat | escape }}</li>
+          <li class="p-name">{{ ui.vat_label }}: {{ site.author.vat | escape }}</li>
           {% endif -%}
           {% if site.author.email -%}
             <li><a class="u-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
@@ -26,14 +27,14 @@
       {%- endif %}
       </div>
       <div class="footer-col">
-        <p>{{ site.description | escape }}</p>
+        <p>{{ ui.description | escape }}</p>
       </div>
     </div>
 
     <div class="social-links">
       {%- include social.html -%}
     </div>
-	<div><a href="https://www.freepik.com" rel="nofollow" target="_blank">Logo designed by Harryarts / Freepik</a></div>
+	<div><a href="https://www.freepik.com" rel="nofollow" target="_blank">{{ ui.logo_credit }}</a></div>
   </div>
 
 </footer>

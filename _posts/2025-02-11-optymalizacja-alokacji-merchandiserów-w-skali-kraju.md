@@ -5,6 +5,7 @@ date:   2025-02-11 10:15:00 +0100
 categories: kariera
 tags: kariera cv optymalizacja milp
 author: Maciej Michałek
+ref: optymalizacja-alokacji-merchandiserow-w-skali-kraju
 ---
 Klient — oddział globalnego koncernu spożywczego na Filipinach — utrzymuje w terenie zespół merchandiserów odwiedzających punkty sprzedaży detalicznej, żeby kontrolować stany i uzupełniać półki. Roczny koszt tego zespołu sięgał miliarda pesos i rósł wraz z otwieraniem kolejnych punktów, a w tle pojawiała się zapowiedziana podwyżka płacy minimalnej. Przydział merchandiserów do sklepów odbywał się bez ustalonego procesu, w oparciu o doświadczenie lokalnych kierowników.
 

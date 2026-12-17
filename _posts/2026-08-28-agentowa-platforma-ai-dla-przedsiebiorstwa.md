@@ -5,6 +5,7 @@ date:   2026-08-28 09:50:00 +0200
 categories: kariera
 tags: kariera cv genai agenty architektura
 author: Maciej Michałek
+ref: agentowa-platforma-ai-dla-przedsiebiorstwa
 ---
 Organizacje, z którymi pracowałem, przeszły w ostatnich latach ten sam cykl. Najpierw jeden chatbot oparty o RAG. Potem drugi. Potem dziesięć — każdy z własnym uwierzytelnianiem, własnym dostawcą modeli i własnym pomysłem na logowanie. Koszt utrzymania zaczął rosnąć szybciej niż dostarczana wartość.
 

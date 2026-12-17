@@ -1,0 +1,54 @@
+pl:
+  home_title: "AIdealist — data science, machine learning, automatyzacja"
+  description: "In data I trust. Data science, machine learning, automatyzacja, programowanie w języku Python."
+  date_format: "%-d.%m.%Y"
+  og_locale: pl_PL
+  home_url: /
+  privacy_url: /privacy.html
+  feed_url: /feed.xml
+  other_lang: en
+  switch_label: EN
+  vat_label: NIP
+  blog_heading: Najnowsze wpisy
+  content_label: Treść
+  logo_credit: Logo zaprojektowane przez Harryarts / Freepik
+  consent_title: Zgoda na analitykę
+  consent_text: "Czy zgadzasz się na śledzenie przez Google Analytics na tych stronach?"
+  consent_purpose: "Dane są wykorzystywane przeze mnie na potrzeby analizowania liczby i źródeł odsłon."
+  consent_more: "Więcej dowiesz się z"
+  consent_privacy_link: "polityki prywatności."
+  consent_accept: Zgadzam się
+  consent_reject: Nie zgadzam się
+  consent_close: Zamknij
+  consent_change: Zmień ustawienia zgody
+  lang_bar_label: Dostępność w języku polskim
+  lang_bar_text: Ta strona jest dostępna także po polsku.
+  lang_bar_link: Czytaj po polsku
+  lang_bar_close: Zamknij
+en:
+  home_title: "AIdealist — data science, machine learning, automation"
+  description: "In data I trust. Data science, machine learning, automation, Python programming."
+  date_format: "%b %-d, %Y"
+  og_locale: en_US
+  home_url: /en/
+  privacy_url: /en/privacy.html
+  feed_url: /en/feed.xml
+  other_lang: pl
+  switch_label: PL
+  vat_label: VAT ID
+  blog_heading: Latest posts
+  content_label: Content
+  logo_credit: Logo designed by Harryarts / Freepik
+  consent_title: Analytics consent
+  consent_text: "Do you agree to Google Analytics tracking on these pages?"
+  consent_purpose: "I use the data to analyse the number and sources of page views."
+  consent_more: "You can read more in the"
+  consent_privacy_link: "privacy policy."
+  consent_accept: I agree
+  consent_reject: I do not agree
+  consent_close: Close
+  consent_change: Change consent settings
+  lang_bar_label: Availability in English
+  lang_bar_text: This page is also available in English.
+  lang_bar_link: Read in English
+  lang_bar_close: Close

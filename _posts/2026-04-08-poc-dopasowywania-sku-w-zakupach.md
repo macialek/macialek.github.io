@@ -5,6 +5,7 @@ date:   2026-04-08 09:45:00 +0200
 categories: kariera
 tags: kariera cv genai embeddings optymalizacja
 author: Maciej Michałek
+ref: poc-dopasowywania-sku-w-zakupach
 ---
 Klient, międzynarodowa grupa działająca w obszarze usług gastronomicznych, mierzy się z rosnącą złożonością analizy zakupowej. Katalogi produktowe puchną, a kolejne przejęcia dokładają następne — każde z własnym modelem danych. Menedżerowie kategorii spędzali tygodnie na ręcznym dopasowywaniu i porównywaniu SKU w arkuszach kalkulacyjnych, co opóźniało decyzje o oszczędnościach i wprowadzało niespójność. Dane podstawowe nie były wiarygodne, a między rynkami nie istniał żaden wzorzec złotego rekordu.
 

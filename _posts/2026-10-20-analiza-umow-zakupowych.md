@@ -5,6 +5,7 @@ date:   2026-10-20 09:30:00 +0200
 categories: kariera
 tags: kariera cv genai document-intelligence architektura
 author: Maciej Michałek
+ref: analiza-umow-zakupowych
 ---
 Klient — międzynarodowa grupa z sektora usług gastronomicznych, dla której wcześniej budowaliśmy prototyp dopasowywania SKU — zgłosił kolejny problem z obszaru zakupów. Warunki handlowe zapisane w umowach z dostawcami — rabaty, progi wolumenowe, ceny — żyją w plikach PDF, a faktury w systemach transakcyjnych. Nikt systematycznie nie sprawdza, czy jedno zgadza się z drugim. W efekcie firma traci pieniądze w sposób, którego nie widać w żadnym raporcie: nieodebrane rabaty, odchylenia cenowe od warunków umownych, wydatki nieobjęte żadną umową.
 
@@ -16,4 +17,4 @@ Najważniejszą częścią mojej pracy było zdefiniowanie kryteriów sukcesu, z
 
 Technologie: Azure Content Understanding, Azure OpenAI / Microsoft Foundry, Azure Data Lake Storage, PostgreSQL, Azure Container Apps, Application Insights.
 
-Projekt jest na etapie uzgadniania finansowania i dostępu do próbki danych. Już na tym etapie nauczył mnie jednej rzeczy: w AI dla zakupów audytowalnośc nie jest wymaganiem niefunkcjonalnym. Ustalenie, którego nie da się pokazać dostawcy palcem na klauzuli umowy, nie odzyska ani złotówki.
+Projekt jest na etapie uzgadniania finansowania i dostępu do próbki danych. Już na tym etapie nauczył mnie jednej rzeczy: w AI dla zakupów audytowalność nie jest wymaganiem niefunkcjonalnym. Ustalenie, którego nie da się pokazać dostawcy palcem na klauzuli umowy, nie odzyska ani złotówki.

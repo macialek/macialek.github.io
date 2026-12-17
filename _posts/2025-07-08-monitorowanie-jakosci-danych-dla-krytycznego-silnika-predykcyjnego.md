@@ -5,6 +5,7 @@ date:   2025-07-08 09:20:00 +0200
 categories: kariera
 tags: kariera cv data-engineering
 author: Maciej Michałek
+ref: monitorowanie-jakosci-danych-dla-krytycznego-silnika-predykcyjnego
 ---
 Duża, krytyczna biznesowo aplikacja predykcyjna u klienta z branży rozlewniczej zwracała wyniki, którym użytkownicy przestali ufać. Istniejące kontrole jakości danych były punktowe, nieskalowalne i nie odpowiadały na pytanie, dlaczego dzisiejszy wynik różni się od wczorajszego.
 

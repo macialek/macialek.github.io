@@ -5,6 +5,7 @@ date: 2024-04-19
 categories: kariera
 tags: [portfolio, ai, machine-learning]
 excerpt: "Co czytelnik przeczyta następne — i czy ten tekst warto było napisać."
+ref: silnik-rekomendacji-tresci-i-wycena-potencjalu-artykulu
 ---
 
 Co czytelnik przeczyta następne — i czy ten tekst warto było napisać.
@@ -23,7 +24,7 @@ Rekomendacje oparte na popularności prowadzą do bańki: promują to, co już s
 
 ## Rozwiązanie
 
-Silnik rekomendacji content-based operujący na reprezentacji tekstu, uzupełniony modelami szacującymi potencjalną wartość artykułu jeszcze przed publikacją oraz — osobno — automatyką multi-armed bandit zapewniającą ciągłe testowanie zakładanej efektywności artykułu na części populacji i uzalażnianie cyklu życia materiału od wyniku eksperymentu.
+Silnik rekomendacji content-based operujący na reprezentacji tekstu, uzupełniony modelami szacującymi potencjalną wartość artykułu jeszcze przed publikacją oraz — osobno — automatyką multi-armed bandit zapewniającą ciągłe testowanie zakładanej efektywności artykułu na części populacji i uzależnianie cyklu życia materiału od wyniku eksperymentu.
 
 ## Efekt
 

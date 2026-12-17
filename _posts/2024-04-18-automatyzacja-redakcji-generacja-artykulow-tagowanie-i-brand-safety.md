@@ -5,6 +5,7 @@ date: 2024-04-18
 categories: kariera
 tags: [portfolio, ai, machine-learning]
 excerpt: "Siedem wdrożeń i zespół AI zbudowany od zera."
+ref: automatyzacja-redakcji-generacja-artykulow-tagowanie-i-brand-safety
 ---
 
 Siedem wdrożeń i zespół AI zbudowany od zera.

@@ -5,6 +5,7 @@ date:   2026-11-27 10:30:00 +0100
 categories: kariera
 tags: kariera cv genai ai-act agenty compliance
 author: Maciej Michałek
+ref: agent-oceny-ryzyka-regulacyjnego-ai
 ---
 Kontynuacja mojej pracy nad zgodnością z AI Act. Proces oceny ryzyka regulacyjnego dla projektów AI był już zdefiniowany — około dziesięciu pytań i cztery poziomy wyniku: kontynuuj, kontynuuj z rekomendacjami, skonsultuj z grupą roboczą przed projektowaniem, zatrzymaj. Problem polegał na tym, że formularz był wypełniany przez ludzi ze sprzedaży i delivery, którzy nie są prawnikami, często na podstawie dokumentów projektowych, które i tak już zawierały większość odpowiedzi.
 

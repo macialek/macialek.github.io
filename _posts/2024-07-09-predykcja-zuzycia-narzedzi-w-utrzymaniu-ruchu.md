@@ -5,6 +5,7 @@ date:   2024-07-09 11:05:00 +0200
 categories: kariera
 tags: kariera cv machine-learning
 author: Maciej Michałek
+ref: predykcja-zuzycia-narzedzi-w-utrzymaniu-ruchu
 ---
 Narzędzia na linii produkcyjnej wymieniano według stałego harmonogramu. Część trafiała do wymiany zbyt wcześnie, generując zbędny koszt. Część zbyt późno, generując przestój i braki jakościowe.
 

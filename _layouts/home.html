@@ -2,19 +2,20 @@
 layout: default
 ---
 
+{%- assign ui = site.data.ui[page.lang] -%}
 <div class="home">
   {%- if page.title -%}
     <h1 class="page-heading">{{ page.title }}</h1>
   {%- endif -%}
 	
-	<amp-img id="logo" alt="AIdealist" src="/assets/img/aidealist.svg" width="700" height="700" layout="intrinsic"></amp-img>
+	<img id="logo" alt="AIdealist" src="{{ '/assets/img/aidealist.svg' | relative_url }}" width="700" height="700" fetchpriority="high" decoding="async">
   {{ content }}
 
 
   {% if site.paginate %}
     {% assign posts = paginator.posts %}
   {% else %}
-    {% assign posts = site.posts %}
+    {% assign posts = site.posts | where: "lang", page.lang %}
   {% endif %}
 
 
@@ -23,10 +24,9 @@ layout: default
       <h2 class="post-list-heading">{{ page.list_title }}</h2>
     {%- endif -%}
     <ul class="post-list">
-      {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
       {%- for post in posts -%}
       <li>
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
+        <span class="post-meta">{{ post.date | date: ui.date_format }}</span>
         <h3>
           <a class="post-link" href="{{ post.url | relative_url }}">
             {{ post.title | escape }}

@@ -1,14 +1,19 @@
 ---
 layout: default
 title: Blog
+ref: blog
+description: "Wszystkie wpisy: studia przypadków projektów data science, machine learning i generatywnej AI."
 ---
-<h1>Najnowsze wpisy</h1>
+{%- assign ui = site.data.ui[page.lang] -%}
+<h1>{{ ui.blog_heading }}</h1>
 
 <ul>
   {% for post in site.posts %}
+    {%- if post.lang == page.lang -%}
     <li>
-      <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
       {{ post.excerpt }}
     </li>
+    {%- endif -%}
   {% endfor %}
 </ul>

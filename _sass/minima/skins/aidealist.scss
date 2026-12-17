@@ -34,16 +34,68 @@ $table-header-bg-color: lighten($brand-color, 43%) !default;
 $table-header-border:   lighten($brand-color, 37%) !default;
 $table-border-color:    $border-color-01 !default;
 
-amp-img {
+#logo {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
   background-color: $background-color;
 }
 
-#logo {
-	max-width: 700
+// Language suggestion bar (shown by the inline script via html[data-lang-suggest])
+.lang-bar {
+  color: $text-color;
+  background-color: darken($background-color, 6%);
+  border-bottom: 1px solid $border-color-02;
+  font-size: 14px;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+html[data-lang-suggest] .lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.lang-bar-text {
+  margin-right: 10px;
+}
+
+.lang-bar-link {
+  color: darken($link-visited-color, 10%);
+  font-weight: bold;
+  text-decoration: underline;
+  margin-right: 6px;
+}
+
+.lang-bar-close {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 4px 8px;
+}
+
+.lang-bar a:focus-visible, .lang-bar button:focus-visible {
+  outline: 2px solid $brand-color-dark;
+  outline-offset: 2px;
 }
 
 // Cookie Consent
+#consentDialog[hidden], #post-consent-ui[hidden] {
+	display: none;
+}
+
 #consentDialog {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1000;
 	color: #AAAAAA; 
 	background-color: #4D4D4DF9;
 	text-align: center;
@@ -60,15 +112,24 @@ amp-img {
 	position: fixed;
 	right: 0;
 	bottom: 0;
+	z-index: 1000;
 }
 
-#myConsent{
-	background: none;
+#myConsent {
+  background: none;
+}
+
+.dismiss-wrapper {
+  text-align: right;
+  margin-right: 10px;
 }
 
 #dismiss {
-  text-align: right;
-  margin-right: 10px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: inherit;
 }
 
 .consent {
@@ -85,6 +146,9 @@ amp-img {
   text-align: center;
   text-decoration: none;
   display: inline-block;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
   border-radius: 4px;
   margin-bottom: 15px;
 }

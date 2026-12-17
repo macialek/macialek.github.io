@@ -1,0 +1,10 @@
+{%- if translation_url != "" and page.ref != "home" -%}
+{%- assign cur = site.data.ui[page.lang] -%}
+{%- assign other_lang = cur.other_lang -%}
+{%- assign bar = site.data.ui[other_lang] -%}
+<div class="lang-bar" role="region" aria-label="{{ bar.lang_bar_label }}" lang="{{ other_lang }}" hidden>
+  <span class="lang-bar-text">{{ bar.lang_bar_text }}</span>
+  <a class="lang-bar-link" href="{{ translation_url | relative_url }}" hreflang="{{ other_lang }}" lang="{{ other_lang }}" data-lang-switch="{{ other_lang }}">{{ bar.lang_bar_link }}</a>
+  <button type="button" class="lang-bar-close" data-lang-bar-close aria-label="{{ bar.lang_bar_close }}">&#10005;</button>
+</div>
+{%- endif -%}

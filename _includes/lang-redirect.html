@@ -1,0 +1,61 @@
+<script data-lang-redirect>
+(function () {
+  try {
+    var key = 'aidealist-lang';
+    var pageLang = {{ page.lang | jsonify }};
+    var alt = {% if translation_url != "" %}{{ translation_url | relative_url | jsonify }}{% else %}""{% endif %};
+    var isHome = {% if page.ref == "home" %}true{% else %}false{% endif %};
+    var store = function (v) { try { localStorage.setItem(key, v); } catch (e) {} };
+    document.addEventListener('click', function (ev) {
+      try {
+        var el = ev.target;
+        while (el && el !== document) {
+          if (el.getAttribute && el.getAttribute('data-lang-switch') && el.tagName === 'A') {
+            store(el.getAttribute('data-lang-switch'));
+            return;
+          }
+          if (el.getAttribute && el.getAttribute('data-lang-bar-close') !== null && el.tagName === 'BUTTON') {
+            try { localStorage.setItem('aidealist-lang-bar', 'dismissed'); } catch (e) {}
+            document.documentElement.removeAttribute('data-lang-suggest');
+            return;
+          }
+          el = el.parentNode;
+        }
+      } catch (e) {}
+    }, true);
+    if (!alt) { return; }
+    if (/bot|crawl|spider|slurp|facebookexternalhit|embedly|quora|pinterest|whatsapp|telegram|preview|lighthouse|pagespeed|headless|google|bing|yandex|baidu|duckduck|inspect/i.test(navigator.userAgent)) { return; }
+    var target = null;
+    try { target = localStorage.getItem(key); } catch (e) {}
+    if (target !== 'pl' && target !== 'en') {
+      var langs = navigator.languages;
+      if (!langs || !langs.length) { langs = [navigator.language || 'en']; }
+      target = 'en';
+      for (var i = 0; i < langs.length; i++) {
+        if (/^pl/i.test(langs[i])) { target = 'pl'; break; }
+      }
+    }
+    if (!isHome) {
+      var dismissed = null;
+      try { dismissed = localStorage.getItem('aidealist-lang-bar'); } catch (e) {}
+      if (target !== pageLang && dismissed !== 'dismissed') {
+        document.documentElement.setAttribute('data-lang-suggest', target);
+      }
+      return;
+    }
+    var ref = document.referrer;
+    if (ref) {
+      if (ref.indexOf(location.origin + '/') === 0) { return; }
+      try {
+        var a = document.createElement('a');
+        a.href = ref;
+        if (/(^|\.)(google|bing|duckduckgo|yahoo|yandex|baidu|ecosia|qwant|startpage|brave)\./i.test(a.hostname)) { return; }
+      } catch (e) {}
+    }
+    if (target !== pageLang) {
+      if (ref) { try { sessionStorage.setItem('aidealist-referrer', ref); } catch (e) {} }
+      location.replace(alt + location.search + location.hash);
+    }
+  } catch (e) {}
+}());
+</script>

@@ -5,6 +5,7 @@ date:   2024-12-05 09:15:00 +0100
 categories: kariera
 tags: kariera cv machine-learning
 author: Maciej Michałek
+ref: platforma-prognozowania-popytu-dla-globalnego-koncernu-fmcg
 ---
 Klient prognozował popyt w dużej mierze ręcznie. Proces był czasochłonny, kosztowny w utrzymaniu i nie skalował się na kolejne rynki, a problemy z optymalizacją zapasów wracały co kwartał.
 

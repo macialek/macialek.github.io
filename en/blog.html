@@ -1,0 +1,20 @@
+---
+layout: default
+title: Blog
+ref: blog
+description: "All posts: case studies of data science, machine learning and generative AI projects."
+permalink: /en/blog.html
+---
+{%- assign ui = site.data.ui[page.lang] -%}
+<h1>{{ ui.blog_heading }}</h1>
+
+<ul>
+  {% for post in site.posts %}
+    {%- if post.lang == page.lang -%}
+    <li>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      {{ post.excerpt }}
+    </li>
+    {%- endif -%}
+  {% endfor %}
+</ul>

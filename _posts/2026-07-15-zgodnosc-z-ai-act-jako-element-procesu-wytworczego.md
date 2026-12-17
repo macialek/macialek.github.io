@@ -5,6 +5,7 @@ date:   2026-07-15 10:20:00 +0200
 categories: kariera
 tags: kariera cv ai-act compliance
 author: Maciej Michałek
+ref: zgodnosc-z-ai-act-jako-element-procesu-wytworczego
 ---
 AI Act przestał być tematem przyszłościowym — część terminów już minęła, a sankcje sięgają 35 mln EUR lub 7% globalnego obrotu. Jednocześnie większość zespołów inżynierskich nadal traktowała regulację jako sprawę działu prawnego, czyli jako coś, co dzieje się gdzie indziej i po fakcie.
 

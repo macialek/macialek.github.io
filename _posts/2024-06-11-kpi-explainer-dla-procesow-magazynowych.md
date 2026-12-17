@@ -5,6 +5,7 @@ date:   2024-06-11 09:40:00 +0200
 categories: kariera
 tags: kariera cv analityka
 author: Maciej Michałek
+ref: kpi-explainer-dla-procesow-magazynowych
 ---
 Menedżerowie centrów magazynowych mieli komplet dashboardów. W momencie pogorszenia wskaźnika wiedzieli o tym natychmiast — i spędzali kolejne dni na ustalaniu, dlaczego.
 

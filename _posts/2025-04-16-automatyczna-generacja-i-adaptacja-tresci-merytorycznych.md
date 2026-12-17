@@ -5,6 +5,7 @@ date:   2025-04-16 10:00:00 +0200
 categories: kariera
 tags: kariera cv genai
 author: Maciej Michałek
+ref: automatyczna-generacja-i-adaptacja-tresci-merytorycznych
 ---
 Klient z sektora ochrony zdrowia produkował duże ilości materiałów merytorycznych, które następnie trzeba było adaptować na wiele rynków, formatów i grup odbiorców. Każda adaptacja oznaczała pracę ręczną i tygodnie opóźnienia.
 

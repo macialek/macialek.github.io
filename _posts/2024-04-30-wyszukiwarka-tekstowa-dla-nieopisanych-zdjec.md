@@ -5,6 +5,7 @@ date: 2024-04-30
 categories: kariera
 tags: [portfolio, ai, machine-learning]
 excerpt: "Milion fotografii bez metadanych i jedno pole wyszukiwania."
+ref: wyszukiwarka-tekstowa-dla-nieopisanych-zdjec
 ---
 
 Milion fotografii bez metadanych i jedno pole wyszukiwania.

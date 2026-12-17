@@ -5,6 +5,7 @@ date:   2026-12-04 09:00:00 +0100
 categories: kariera
 tags: kariera cv genai badania-rynku produkt
 author: Maciej Michałek
+ref: wirtualne-laboratorium-kupujacych
 ---
 Projekt własny, rozwijany jako oferta innowacyjna. Pytanie, od którego wyszedłem: czy modele językowe mogą wiarygodnie symulować reakcje konsumentów na treści produktowe i reklamy — na tyle, żeby szybko odsiać słabe pomysły, zanim firma wyda pieniądze na media lub badania z udziałem ludzi.
 

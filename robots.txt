@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aidealist.pl/feed.xml
+Sitemap: https://aidealist.pl/sitemap.xml

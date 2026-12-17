@@ -5,6 +5,7 @@ date:   2025-01-14 09:25:00 +0100
 categories: kariera
 tags: kariera cv optymalizacja milp
 author: Maciej Michałek
+ref: autopilot-orkiestrator-operacji-magazynowych
 ---
 Projekt realizowany dla koncernu FMCG z listy Fortune 500. Celem było zastąpienie pracy „pilotów magazynu” — ludzi, którzy ręcznie decydowali, co, kiedy i przez kogo ma być zrobione — kompletnym orkiestratorem planującym operacje wyjściowe w horyzoncie najbliższych 24 godzin.
 

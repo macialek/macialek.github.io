@@ -5,6 +5,7 @@ date: 2024-04-23
 categories: kariera
 tags: [portfolio, ai, machine-learning]
 excerpt: "Redakcyjna drobnica, która zjadała godziny dziennie."
+ref: rozpoznawanie-twarzy-i-automatyczne-kadrowanie
 ---
 
 Redakcyjna drobnica, która zjadała godziny dziennie.
@@ -19,7 +20,7 @@ Każde zdjęcie publikowane w serwisie wymagało kadrowania pod kilka formatów.
 
 ## Wyzwanie
 
-Automatyczne kadrowanie po środku obrazu regularnie ucina głowy. Kadr musi wiedzieć, co jest na zdjęciu ważne.
+Automatyczne kadrowanie pośrodku obrazu regularnie ucina głowy. Kadr musi wiedzieć, co jest na zdjęciu ważne.
 
 ## Rozwiązanie
 
